@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Promedio – 1ER EXAM PARCIAL PW II</title>
+  <link rel="stylesheet" href="estilo2.css" />
+</head>
+<body>
+
+  <div class="tarjeta">
+
+    <!-- Encabezado -->
+    <div class="tarjeta-header">
+      <h1>📊 Calculadora de Promedio</h1>
+      <p>Ingresa las 5 notas del estudiante (0 – 20)</p>
+    </div>
+
+    <!-- Cuerpo del formulario -->
+    <div class="tarjeta-body">
+
+      <!-- Campos de notas -->
+      <div class="nota-grupo">
+        <label for="nota1">Nota 1:</label>
+        <input type="number" id="nota1" min="0" max="20" step="0.01" placeholder="0.00 – 20.00" />
+      </div>
+      <div class="nota-grupo">
+        <label for="nota2">Nota 2:</label>
+        <input type="number" id="nota2" min="0" max="20" step="0.01" placeholder="0.00 – 20.00" />
+      </div>
+      <div class="nota-grupo">
+        <label for="nota3">Nota 3:</label>
+        <input type="number" id="nota3" min="0" max="20" step="0.01" placeholder="0.00 – 20.00" />
+      </div>
+      <div class="nota-grupo">
+        <label for="nota4">Nota 4:</label>
+        <input type="number" id="nota4" min="0" max="20" step="0.01" placeholder="0.00 – 20.00" />
+      </div>
+      <div class="nota-grupo">
+        <label for="nota5">Nota 5:</label>
+        <input type="number" id="nota5" min="0" max="20" step="0.01" placeholder="0.00 – 20.00" />
+      </div>
+
+      <hr />
+
+      <!-- Botones -->
+      <div class="botones">
+        <button id="btn-calcular" onclick="calcularPromedio()">Calcular Promedio</button>
+        <button id="btn-limpiar"  onclick="limpiarFormulario()">Limpiar</button>
+      </div>
+
+      <!-- Mensaje de error -->
+      <div id="mensaje-error"></div>
+
+      <!-- Panel de resultado -->
+      <div id="resultado">
+        <div class="resultado-header">
+          <p>Promedio Final</p>
+          <div class="resultado-promedio" id="valor-promedio">—</div>
+        </div>
+        <div class="resultado-body">
+          <div class="estado-label" id="estado-texto">—</div>
+          <div class="estado-desc"  id="estado-desc">—</div>
+        </div>
+      </div>
+
+      <!-- Tabla de referencia -->
+      <div class="tabla-referencia">
+        <h3>Tabla de Estados Académicos</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Promedio</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>18.00 – 20.00</td>
+              <td><span class="badge badge-excelente">Excelente</span></td>
+            </tr>
+            <tr>
+              <td>14.00 – 17.99</td>
+              <td><span class="badge badge-bueno">Bueno</span></td>
+            </tr>
+            <tr>
+              <td>11.00 – 13.99</td>
+              <td><span class="badge badge-regular">Regular</span></td>
+            </tr>
+            <tr>
+              <td>0.00 – 10.99</td>
+              <td><span class="badge badge-malo">Malo</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!
+  </div><!
+
+  <footer>1ER EXAM PARCIAL PW II · Programación Web I</footer>
+
+  <!-- JAVASCRIPT INCRUSTADO -->
+  <script>
+    // ── Función principal: calcula el promedio ──
+    function calcularPromedio() {
+      var ids    = ['nota1', 'nota2', 'nota3', 'nota4', 'nota5'];
+      var notas  = [];
+      var hayError = false;
+
+      // Limpiar estilos previos
+      for (var i = 0; i < ids.length; i++) {
+        document.getElementById(ids[i]).classList.remove('valida', 'invalida');
+      }
+
+      // Leer y validar cada nota
+      for (var i = 0; i < ids.length; i++) {
+        var campo = document.getElementById(ids[i]);
+        var valor = parseFloat(campo.value);
+
+        if (campo.value.trim() === '' || isNaN(valor) || valor < 0 || valor > 20) {
+          campo.classList.add('invalida');
+          hayError = true;
+        } else {
+          campo.classList.add('valida');
+          notas.push(valor);
+        }
+      }
+
+      var errorDiv = document.getElementById('mensaje-error');
+
+      if (hayError) {
+        errorDiv.style.display = 'block';
+        errorDiv.textContent   = '⚠ Por favor, ingresa valores válidos entre 0 y 20 en todos los campos.';
+        document.getElementById('resultado').style.display = 'none';
+        return;
+      }
+
+      // Ocultar error si todo está bien
+      errorDiv.style.display = 'none';
+
+      // Calcular promedio
+      var suma     = 0;
+      for (var j = 0; j < notas.length; j++) {
+        suma += notas[j];
+      }
+      var promedio = suma / notas.length;
+
+      // Determinar estado académico
+      var estado, descripcion, clase;
+
+      if (promedio >= 18) {
+        estado      = 'Excelente';
+        descripcion = '¡Felicitaciones! El estudiante obtuvo un desempeño sobresaliente.';
+        clase       = 'estado-excelente';
+      } else if (promedio >= 14) {
+        estado      = 'Bueno';
+        descripcion = 'El estudiante superó satisfactoriamente los objetivos del curso.';
+        clase       = 'estado-bueno';
+      } else if (promedio >= 11) {
+        estado      = 'Regular';
+        descripcion = 'El estudiante aprobó, pero necesita reforzar algunos contenidos.';
+        clase       = 'estado-regular';
+      } else {
+        estado      = 'Malo';
+        descripcion = 'El estudiante no alcanzó el puntaje mínimo requerido.';
+        clase       = 'estado-malo';
+      }
+
+      // Mostrar resultado
+      var panelResultado = document.getElementById('resultado');
+      panelResultado.style.display = 'block';
+
+      // Quitar clases de estado anteriores
+      panelResultado.classList.remove('estado-excelente','estado-bueno','estado-regular','estado-malo');
+      panelResultado.classList.add(clase);
+
+      document.getElementById('valor-promedio').textContent = promedio.toFixed(2);
+      document.getElementById('estado-texto').textContent   = estado;
+      document.getElementById('estado-desc').textContent    = descripcion;
+
+      // Scroll suave hacia el resultado
+      panelResultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // ── Función para limpiar el formulario ──
+    function limpiarFormulario() {
+      var ids = ['nota1', 'nota2', 'nota3', 'nota4', 'nota5'];
+
+      for (var i = 0; i < ids.length; i++) {
+        var campo = document.getElementById(ids[i]);
+        campo.value = '';
+        campo.classList.remove('valida', 'invalida');
+      }
+
+      document.getElementById('mensaje-error').style.display = 'none';
+      document.getElementById('resultado').style.display     = 'none';
+
+      // Enfocar primer campo
+      document.getElementById('nota1').focus();
+    }
+  </script>
+
+</body>
+</html>
